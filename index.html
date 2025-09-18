@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Himalaya - Complete Navbar Solution</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 0;
+            margin: 0 0.8rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #3b82f6;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover:after {
+            width: 100%;
+        }
+        
+        .dropdown {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .dropdown-parent:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #eff6ff;
+            transform: translateX(5px);
+        }
+        
+        .support-btn {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .support-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.4);
+        }
+        
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        
+        .mobile-menu.open {
+            transform: translateX(0);
+        }
+        
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            background-color: #1e40af;
+            transition: all 0.3s ease;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+        
+        .mobile-dropdown {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .mobile-dropdown.open {
+            max-height: 500px;
+        }
+        
+        .industry-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-5px);
+            border-left: 3px solid #3b82f6;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center">
+    <div class="w-full bg-white shadow-2xl overflow-hidden">
+        <!-- Top Info Bar -->
+        <div class="bg-gradient-to-r from-blue-800 to-blue-600 text-white py-2 px-6 text-sm hidden md:flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center">
+                    <i class="fas fa-phone-alt mr-2 text-blue-200"></i>
+                    <span>+91 897845567854</span>
+                </div>
+                <div class="flex items-center">
+                    <i class="fas fa-envelope mr-2 text-blue-200"></i>
+                    <span>info@bheemainfotech.com</span>
+                </div>
+            </div>
+            <div class="flex items-center space-x-4">
+                <span class="text-blue-200">Follow us:</span>
+                <div class="flex space-x-3">
+                    <a href="#" class="text-white hover:text-blue-200 transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="text-white hover:text-blue-200 transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="text-white hover:text-blue-200 transition"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="text-white hover:text-blue-200 transition"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Bar -->
+        <nav class="navbar">
+            <div class="container mx-auto px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <!-- Logo -->
+                    <div class="flex items-center">
+                        <div class="text-white p-2 rounded-lg mr-3">
+                           <img src="data:image/jpeg;base64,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" alt="" style="height:40px" />
+                        </div>
+                        <span class="text-xl font-bold text-blue-800">Bheema Infotech</span>
+                    </div>
+
+                    <!-- Desktop Menu -->
+                    <div class="hidden lg:flex items-center space-x-1 ml-6 br-6">
+                        <div class="dropdown-parent group">
+                            <a href="#" class="nav-item text-gray-700 hover:text-blue-600 flex items-center">
+                                <i class="fas fa-cogs mr-2"></i> Solutions
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </a>
+                            <div class="dropdown absolute z-10 w-500 flex-grid mt-2 bg-white rounded-lg shadow-xl py-2 border border-gray-200">
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-mobile-alt mr-2 text-blue-500"></i> Mobile Banking Platform
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-file-invoice mr-2 text-blue-500"></i> LOS-LMS
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-gift mr-2 text-blue-500"></i> Neo Loyalty
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-stethoscope mr-2 text-blue-500"></i> Telemedicine Platform
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-robot mr-2 text-blue-500"></i> Chatbot
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-laptop-code mr-2 text-blue-500"></i> Enterprise Web Development
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-mobile mr-2 text-blue-500"></i> Mobile App Development
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-plug mr-2 text-blue-500"></i> Software Integrations
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-brain mr-2 text-blue-500"></i> Artificial Intelligence
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-pencil-ruler mr-2 text-blue-500"></i> Product Design and Development
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="dropdown-parent group">
+                            <a href="#" class="nav-item text-gray-700 hover:text-blue-600 flex items-center">
+                                <i class="fas fa-building mr-2"></i> Company
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </a>
+                            <div class="dropdown absolute z-10 w-48 mt-2 bg-white rounded-lg shadow-xl py-2 border border-gray-200">
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-info-circle mr-2 text-blue-500"></i> About us
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-star mr-2 text-blue-500"></i> Why us
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-users mr-2 text-blue-500"></i> Team
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-briefcase mr-2 text-blue-500"></i> Careers
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-calendar-alt mr-2 text-blue-500"></i> Events
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="#" class="nav-item text-gray-700 hover:text-blue-600 flex items-center">
+                            <i class="fas fa-box mr-2"></i> Products
+                        </a>
+
+                        <a href="#" class="nav-item text-gray-700 hover:text-blue-600 flex items-center">
+                            <i class="fas fa-blog mr-2"></i> Blog
+                        </a>
+
+                        <div class="dropdown-parent group">
+                            <a href="#" class="nav-item text-gray-700 hover:text-blue-600 flex items-center">
+                                <i class="fas fa-heart mr-2"></i> Life Here
+                                <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                            </a>
+                            <div class="dropdown absolute z-10 w-56 mt-2 bg-white rounded-lg shadow-xl py-2 border border-gray-200">
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-hiking mr-2 text-blue-500"></i> Work Environment
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-users mr-2 text-blue-500"></i> Team Activities
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-medal mr-2 text-blue-500"></i> Achievements
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-calendar mr-2 text-blue-500"></i> Events
+                                </a>
+                                <a href="#" class="dropdown-item block px-4 py-2 text-gray-700 hover:text-blue-600 flex items-center">
+                                    <i class="fas fa-graduation-cap mr-2 text-blue-500"></i> Learning & Development
+                                </a>
+                            </div>
+                        </div>
+
+                        <a href="#" class="nav-item text-gray-700 hover:text-blue-600 flex items-center mr-4">
+                            <i class="fas fa-phone mr-4"></i> Contact Us
+                        </a>
+
+                        <div class="ml-6">
+                            <a href="#" class="support-btn text-white px-4 py-2 rounded-lg flex items-center">
+                                <i class="fas fa-headset mr-2"></i> Client Support
+                                <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Button -->
+                    <div class="lg:hidden">
+                        <button id="mobile-menu-button" class="hamburger focus:outline-none">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="bg-gradient-to-r from-blue-50 to-indigo-50 py-12 px-6 md:px-12">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-blue-800 mb-6">Simplifying IT for a complex world.</h1>
+                <p class="text-lg text-gray-700 mb-8">We manage your IT, so you can manage your business</p>
+                <div class="flex flex-wrap justify-center gap-4 mb-10">
+                    <div class="bg-white rounded-lg shadow-md p-4 flex items-center w-full md:w-auto">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-mobile-alt text-blue-600 text-xl"></i>
+                        </div>
+                        <span>Mobile Banking Platform</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4 flex items-center w-full md:w-auto">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-file-invoice text-blue-600 text-xl"></i>
+                        </div>
+                        <span>LOS-LMS</span>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-md p-4 flex items-center w-full md:w-auto">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <i class="fas fa-gift text-blue-600 text-xl"></i>
+                        </div>
+                        <span>Neo Loyalty</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Sections -->
+        <div class="p-6 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Services Section -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                    <i class="fas fa-cogs mr-3 text-blue-600"></i> Services
+                </h2>
+                
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Skill Rental</h3>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        Enterprise Web Development
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        Mobile App Development
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        Software Integrations
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        Artificial Intelligence
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check-circle text-green-500 mr-2"></i>
+                        Product Design and Development
+                    </li>
+                </ul>
+                
+                <div class="bg-blue-50 p-4 rounded-lg mb-6">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-3">Business Challenges</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-blue-600 mr-2"></i>
+                            Digital Transformation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-blue-600 mr-2"></i>
+                            Security
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-blue-600 mr-2"></i>
+                            Automation
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-arrow-right text-blue-600 mr-2"></i>
+                            Gaining Efficiency
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Industry Focus Section -->
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h2 class="text-2xl font-bold text-blue-800 mb-6 flex items-center">
+                    <i class="fas fa-industry mr-3 text-blue-600"></i> Industry Focus
+                </h2>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="industry-card bg-gray-50 p-4 rounded-lg">
+                        <i class="fas fa-coins text-2xl text-blue-600 mb-2"></i>
+                        <h3 class="font-semibold">Fintech</h3>
+                    </div>
+                    <div class="industry-card bg-gray-50 p-4 rounded-lg">
+                        <i class="fas fa-box-open text-2xl text-blue-600 mb-2"></i>
+                        <h3 class="font-semibold">Products</h3>
+                    </div>
+                    <div class="industry-card bg-gray-50 p-4 rounded-lg">
+                        <i class="fas fa-university text-2xl text-blue-600 mb-2"></i>
+                        <h3 class="font-semibold">Banks & Insurance</h3>
+                    </div>
+                    <div class="industry-card bg-gray-50 p-4 rounded-lg">
+                        <i class="fas fa-hand-holding-heart text-2xl text-blue-600 mb-2"></i>
+                        <h3 class="font-semibold">Non Profit</h3>
+                    </div>
+                    <div class="industry-card bg-gray-50 p-4 rounded-lg">
+                        <i class="fas fa-landmark text-2xl text-blue-600 mb-2"></i>
+                        <h3 class="font-semibold">Government</h3>
+                    </div>
+                    <div class="industry-card bg-gray-50 p-4 rounded-lg">
+                        <i class="fas fa-eye text-2xl text-blue-600 mb-2"></i>
+                        <h3 class="font-semibold">View all</h3>
+                    </div>
+                </div>
+                
+                <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                    <a href="#" class="support-btn text-white px-4 py-2 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-headset mr-2"></i> Client Support
+                    </a>
+                    <a href="#" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-phone mr-2"></i> Contact Us
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 bg-white lg:hidden overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="flex items-center">
+                        <div class="text-white p-2 rounded-lg mr-3">
+                                                   <img src="data:image/jpeg;base64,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" alt="" style="height:40px" />
+                        </div>
+                        <span class="text-xl font-bold text-blue-800">Bheema Infotech</span>
+                    </div>
+                    <button id="close-menu" class="text-gray-500 hover:text-gray-700">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+
+                <div class="space-y-2">
+                    <!-- Solutions Dropdown -->
+                    <div class="border-b border-gray-200 pb-2">
+                        <button class="mobile-dropdown-btn flex items-center justify-between w-full text-gray-700 font-medium py-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-cogs mr-3 text-blue-500"></i> Solutions
+                            </div>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown pl-10">
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Mobile Banking Platform</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">LOS-LMS</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Neo Loyalty</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Telemedicine Platform</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Chatbot</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Enterprise Web Development</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Mobile App Development</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Software Integrations</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Artificial Intelligence</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Product Design and Development</a>
+                        </div>
+                    </div>
+
+                    <!-- Company Dropdown -->
+                    <div class="border-b border-gray-200 pb-2">
+                        <button class="mobile-dropdown-btn flex items-center justify-between w-full text-gray-700 font-medium py-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-building mr-3 text-blue-500"></i> Company
+                            </div>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown pl-10">
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">About us</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Why us</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Team</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Careers</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Events</a>
+                        </div>
+                    </div>
+
+                    <!-- Products -->
+                    <div class="border-b border-gray-200 pb-2">
+                        <a href="#" class="flex items-center text-gray-700 font-medium py-3">
+                            <i class="fas fa-box mr-3 text-blue-500"></i> Products
+                        </a>
+                    </div>
+
+                    <!-- Blog -->
+                    <div class="border-b border-gray-200 pb-2">
+                        <a href="#" class="flex items-center text-gray-700 font-medium py-3">
+                            <i class="fas fa-blog mr-3 text-blue-500"></i> Blog
+                        </a>
+                    </div>
+
+                    <!-- Life Here Dropdown -->
+                    <div class="border-b border-gray-200 pb-2">
+                        <button class="mobile-dropdown-btn flex items-center justify-between w-full text-gray-700 font-medium py-3">
+                            <div class="flex items-center">
+                                <i class="fas fa-heart mr-3 text-blue-500"></i> Life Here
+                            </div>
+                            <i class="fas fa-chevron-down text-xs"></i>
+                        </button>
+                        <div class="mobile-dropdown pl-10">
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Work Environment</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Team Activities</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Achievements</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Events</a>
+                            <a href="#" class="block py-2 text-gray-600 hover:text-blue-600">Learning & Development</a>
+                        </div>
+                    </div>
+
+                    <!-- Contact Us -->
+                    <div class="border-b border-gray-200 pb-2">
+                        <a href="#" class="flex items-center text-gray-700 font-medium py-3">
+                            <i class="fas fa-phone mr-3 text-blue-500"></i> Contact Us
+                        </a>
+                    </div>
+
+                    <!-- Support Buttons -->
+                    <div class="pt-6 flex flex-col gap-3">
+                        <a href="#" class="support-btn text-white px-6 py-3 rounded-lg text-center">
+                            <i class="fas fa-headset mr-2"></i> Client Support
+                            <i class="fas fa-arrow-right ml-2 text-xs"></i>
+                        </a>
+                        <a href="#" class="bg-gray-200 text-gray-800 px-6 py-3 rounded-lg text-center">
+                            <i class="fas fa-phone mr-2"></i> Contact Us
+                        </a>
+                    </div>
+
+                    <!-- Contact Info -->
+                    <div class="pt-8">
+                        <p class="text-gray-600 font-medium mb-2">Contact Info:</p>
+                        <div class="flex items-center text-gray-700 mb-2">
+                            <i class="fas fa-phone-alt mr-3 text-blue-500"></i>
+                            <span>+977 9741824490</span>
+                        </div>
+                        <div class="flex items-center text-gray-700">
+                            <i class="fas fa-envelope mr-3 text-blue-500"></i>
+                            <span>info@codehimalaya.com</span>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="pt-6">
+                        <p class="text-gray-600 font-medium mb-2">Follow us:</p>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-blue-600 hover:text-blue-800"><i class="fab fa-facebook-f text-xl"></i></a>
+                            <a href="#" class="text-blue-400 hover:text-blue-600"><i class="fab fa-twitter text-xl"></i></a>
+                            <a href="#" class="text-blue-700 hover:text-blue-900"><i class="fab fa-linkedin-in text-xl"></i></a>
+                            <a href="#" class="text-pink-600 hover:text-pink-800"><i class="fab fa-instagram text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenu = document.getElementById('close-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.add('open');
+            mobileMenuButton.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            mobileMenuButton.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Close all dropdowns when closing menu
+            document.querySelectorAll('.mobile-dropdown').forEach(dropdown => {
+                dropdown.classList.remove('open');
+            });
+            
+            document.querySelectorAll('.mobile-dropdown-btn i').forEach(icon => {
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            });
+        });
+
+        // Close menu when clicking outside
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) {
+                mobileMenu.classList.remove('open');
+                mobileMenuButton.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Mobile dropdown functionality
+        document.querySelectorAll('.mobile-dropdown-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const dropdown = this.nextElementSibling;
+                const icon = this.querySelector('i');
+                
+                dropdown.classList.toggle('open');
+                
+                if (dropdown.classList.contains('open')) {
+                    icon.classList.remove('fa-chevron-down');
+                    icon.classList.add('fa-chevron-up');
+                } else {
+                    icon.classList.remove('fa-chevron-up');
+                    icon.classList.add('fa-chevron-down');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
